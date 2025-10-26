@@ -1,0 +1,30 @@
+{
+  "name": "ReplAi",
+  "description": "Powerful AI chrome extension to reply all kinds of email",
+  "author": "Rajat Raj",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "http://localhost:8080/*",
+    "*://mail.google.com/*",
+    "https://replai-edvo.onrender.com/*"
+  ],
+  "content_scripts": [
+    {
+      "js": ["content-script.js"],
+      "matches": ["*://mail.google.com/*"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["*://mail.google.com/*"]
+    }
+  ],
+  "action": {
+    "default_title": "ReplAi",
+    "default_icon": "replai.png"
+  }
+}
